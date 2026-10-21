@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Sekolah - SMA / SMK Negeri 1 Nusantara</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth page transition animations */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        .page-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- HEADER & NAVIGATION (Persistent Across All Pages) -->
+    <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & School Name -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                    <img src="https://placehold.co/100x100/312e81/ffffff?text=SMK+N1" alt="Logo Sekolah" class="h-12 w-12 rounded-xl border-2 border-indigo-400 object-cover shadow-md">
+                    <div>
+                        <h1 class="font-extrabold text-lg sm:text-xl leading-tight tracking-wide">SMK NEGERI 1 NUSANTARA</h1>
+                        <p class="text-xs text-indigo-200">Unggul, Berkarakter & Berdaya Saing Global</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1 border border-indigo-700/50 p-1.5 rounded-xl bg-indigo-950/40">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-indigo-700 text-white shadow">
+                        <i class="fa-solid fa-house mr-2"></i>Home
+                    </button>
+                    <button onclick="switchTab('jurusan')" id="nav-jurusan" class="nav-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-indigo-100 hover:bg-indigo-800/60">
+                        <i class="fa-solid fa-graduation-cap mr-2"></i>Jurusan
+                    </button>
+                    <button onclick="switchTab('kontak')" id="nav-kontak" class="nav-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-indigo-100 hover:bg-indigo-800/60">
+                        <i class="fa-solid fa-envelope mr-2"></i>Kontak
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Hamburger Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-indigo-200 hover:text-white p-2 focus:outline-none rounded-lg hover:bg-indigo-800">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-indigo-950 px-4 pt-2 pb-4 space-y-2 border-t border-indigo-800/60 shadow-inner">
+            <button onclick="switchTab('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg font-medium text-white hover:bg-indigo-800 flex items-center">
+                <i class="fa-solid fa-house w-7 text-indigo-400"></i>Home (index.html)
+            </button>
+            <button onclick="switchTab('jurusan'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg font-medium text-indigo-200 hover:bg-indigo-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-graduation-cap w-7 text-indigo-400"></i>Jurusan (jurusan.html)
+            </button>
+            <button onclick="switchTab('kontak'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg font-medium text-indigo-200 hover:bg-indigo-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-envelope w-7 text-indigo-400"></i>Kontak (kontak.html)
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- 1️⃣ PAGE 1: index.html (Halaman Utama) -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-content active">
+            
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 text-white py-20 px-4 sm:px-6 lg:px-8 overflow-hidden shadow-md">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
+                    <div class="md:w-1/2 space-y-5 text-center md:text-left">
+                        <span class="inline-block bg-indigo-500/30 text-indigo-200 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-indigo-400/30">
+                            <i class="fa-solid fa-award mr-1.5"></i> Sekolah Rujukan Nasional
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">Mewujudkan Generasi Siap Kerja & Inovatif</h2>
+                        <p class="text-indigo-100 text-base sm:text-lg leading-relaxed">SMK Negeri 1 Nusantara berkomitmen mencetak lulusan berkarakter mulia, terampil, berintegritas, dan siap bersaing di Era Industri 4.0 & Era Digital.</p>
+                        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-4">
+                            <button onclick="switchTab('jurusan')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                                Lihat Jurusan Kami <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                            <button onclick="switchTab('kontak')" class="bg-indigo-800/80 hover:bg-indigo-700 text-white font-semibold px-6 py-3.5 rounded-xl border border-indigo-400/30 transition-all">
+                                Hubungi Kami
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 w-full">
+                        <div class="relative mx-auto max-w-md md:max-w-none">
+                            <img src="https://placehold.co/800x480/1e1b4b/ffffff?text=Gedung+Utama+SMKN+1+Nusantara" alt="Gedung Sekolah SMK Negeri 1 Nusantara" class="rounded-2xl shadow-2xl border-4 border-white/20 w-full object-cover aspect-video">
+                            <div class="absolute -bottom-4 -right-4 bg-white text-indigo-900 font-bold p-4 rounded-xl shadow-lg border border-slate-100 hidden sm:flex items-center space-x-3">
+                                <div class="bg-indigo-100 p-3 rounded-lg text-indigo-700">
+                                    <i class="fa-solid fa-users text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xl font-extrabold text-indigo-900">1,250+</p>
+                                    <p class="text-xs text-slate-500">Siswa Aktif Terdaftar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                
+                <!-- Section Sambutan Kepala Sekolah -->
+                <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-md border border-slate-200/80 flex flex-col md:flex-row items-center gap-10">
+                    <div class="flex-shrink-0 text-center w-full md:w-auto">
+                        <div class="relative inline-block">
+                            <img src="https://placehold.co/240x240/3730a3/ffffff?text=Foto+Kepala+Sekolah" alt="Foto Kepala Sekolah" class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover border-4 border-white shadow-xl mx-auto">
+                            <div class="absolute -bottom-2 -right-2 bg-amber-500 text-slate-900 p-2.5 rounded-full shadow">
+                                <i class="fa-solid fa-quote-right text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 mt-5 text-xl">Dr. H. Ahmad Wijaya, M.Pd.</h3>
+                        <p class="text-sm text-indigo-600 font-bold">Kepala Sekolah SMKN 1 Nusantara</p>
+                    </div>
+                    <div class="space-y-4 text-slate-650 flex-grow">
+                        <div class="inline-flex items-center space-x-2 text-indigo-900 font-bold text-sm bg-indigo-50 px-3 py-1 rounded-md">
+                            <i class="fa-solid fa-comment-dots text-indigo-600"></i>
+                            <span>Pesan Sambutan</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-800">Selamat Datang di Portal Resmi Kami</h3>
+                        <p class="leading-relaxed text-slate-600">
+                            "Assalamu’alaikum Warahmatullahi Wabarakatuh. Selamat datang di halaman resmi SMK Negeri 1 Nusantara. Di era transformasi digital dan pesatnya perkembangan teknologi global, sekolah kami berkomitmen memberikan pendidikan vokasi terbaik berstandar industri."
+                        </p>
+                        <p class="leading-relaxed text-slate-600">
+                            "Kami berfokus pada pembentukan karakter peserta didik yang bertakwa, kreatif, berjiwa kewirausahaan, serta menguasai keterampilan praktis sesuai kebutuhan dunia kerja saat ini. Mari bersama-sama wujudkan masa depan yang cemerlang!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section Visi & Misi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Visi Card -->
+                    <div class="bg-indigo-900 text-white rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 right-0 -mr-10 -mt-10 w-40 h-40 bg-indigo-800/50 rounded-full blur-2xl"></div>
+                        <div>
+                            <div class="w-12 h-12 bg-indigo-700/80 rounded-2xl flex items-center justify-center text-amber-400 mb-6 shadow">
+                                <i class="fa-solid fa-eye text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-extrabold mb-4 border-b border-indigo-700/80 pb-3">Visi Sekolah</h3>
+                            <p class="text-indigo-100 text-lg leading-relaxed italic">
+                                "Menjadi Lembaga Pendidikan Kejuruan Unggul, Berkarakter Islami & Nasionalis, Serta Menghasilkan Lulusan Berdaya Saing Global di Era Industri 4.0 pada Tahun 2030."
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-indigo-800/80 text-xs text-indigo-300">
+                            *Ditetapkan berdasarkan Kurikulum Operasional Satuan Pendidikan.
+                        </div>
+                    </div>
+
+                    <!-- Misi Card -->
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-md border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-700 mb-6 shadow-sm">
+                                <i class="fa-solid fa-bullseye text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-slate-900 mb-4 border-b border-slate-100 pb-3">Misi Sekolah</h3>
+                            
+                            <!-- Misi dengan Unordered List <ul> -->
+                            <ul class="space-y-3.5 text-slate-650">
+                                <li class="flex items-start">
+                                    <span class="text-indigo-600 bg-indigo-50 p-1 rounded-md mr-3 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                    <span>Menyelenggarakan pembelajaran berbasis proyek (Project-Based Learning) yang selaras dengan Industri.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-indigo-600 bg-indigo-50 p-1 rounded-md mr-3 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                    <span>Menanamkan budi pekerti, etika kerja, dan kedisiplinan tinggi kepada seluruh peserta didik.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-indigo-600 bg-indigo-50 p-1 rounded-md mr-3 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                    <span>Meningkatkan sarana dan prasarana laboratorium berteknologi terkini.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-indigo-600 bg-indigo-50 p-1 rounded-md mr-3 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                    <span>Memperluas kemitraan dan Kerjasama dengan Dunia Usaha / Dunia Industri (DUDI) bereputasi.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Dokumentasi & Link Website Sekolah Asal -->
+                <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                    <div class="max-w-3xl mb-8">
+                        <span class="inline-block bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md mb-3 border border-amber-500/30">
+                            <i class="fa-solid fa-link mr-1"></i> Dokumentasi Referensi
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold">Dokumentasi Website Sekolah Asal</h3>
+                        <p class="text-slate-300 mt-2 text-sm sm:text-base">
+                            Berikut adalah bukti dokumentasi screenshot tampilan portal resmi sekolah asal beserta link tautan langsung ke website resminya.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Screenshot Card -->
+                        <div class="lg:col-span-7 group relative rounded-2xl overflow-hidden border-2 border-slate-700 bg-slate-800 shadow-xl">
+                            <img src="https://placehold.co/900x500/0f172a/64748b?text=Screenshot+Website+Sekolah+Asal+(Tampilan+Layar)" alt="Screenshot Website Sekolah Asal" class="w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-6">
+                                <span class="bg-indigo-600/90 text-white text-xs px-3 py-1.5 rounded-lg backdrop-blur">
+                                    <i class="fa-solid fa-camera mr-1.5"></i> Tangkapan Layar Resmi
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Info & Link Box -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/80 space-y-4">
+                                <h4 class="font-bold text-lg text-slate-100 flex items-center">
+                                    <i class="fa-solid fa-globe text-indigo-400 mr-2"></i> Tautan Website Asal
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Klik tombol di bawah ini untuk membuka halaman utama sekolah asal dalam tab baru.
+                                </p>
+                                
+                                <a href="https://kemdikbud.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-5 rounded-xl transition-all shadow-lg hover:shadow-indigo-500/30">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Kunjungi Website Sekolah
+                                </a>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs">
+                                <p><i class="fa-solid fa-circle-info mr-1 text-amber-400"></i> Catatan: Tautan mengarah ke portal induk resmi untuk tujuan verifikasi profil.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2️⃣ PAGE 2: jurusan.html (Halaman Jurusan) -->
+        <!-- ========================================== -->
+        <section id="page-jurusan" class="page-content">
+            <!-- Header Page Title -->
+            <div class="bg-indigo-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-indigo-800">
+                <div class="max-w-7xl mx-auto text-center space-y-2">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Program Keahlian & Jurusan</h2>
+                    <p class="text-indigo-200 max-w-2xl mx-auto text-sm sm:text-base">Pilihan konsentrasi keahlian yang dirancang relevan dengan kompetensi kerja era masa kini.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+                <!-- Daftar Jurusan (Gaya Card Modern dengan h2, p, & ul) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Jurusan 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl font-bold mb-5 shadow-sm">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <!-- Tag h2 sesuai instruksi -->
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Pengembangan Perangkat Lunak & Gim (RPL)</h2>
+                            <!-- Tag p sesuai instruksi -->
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                                Berfokus pada pemograman aplikasi web, mobile, manajemen basis data, serta pemrograman gim interaktif berbasis industri.
+                            </p>
+                            <!-- Tag ul sesuai instruksi -->
+                            <h4 class="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-2">Fokus Keahlian:</h4>
+                            <ul class="space-y-2 text-xs text-slate-600">
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Pemrograman Web & Mobile (React, Flutter)</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Pengelolaan Database & Cloud System</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Desain UI/UX & UI Prototyping</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
+                            <span>Durasi: 3 Tahun</span>
+                            <span class="bg-blue-50 px-2.5 py-1 rounded-full">Akreditasi A</span>
+                        </div>
+                    </div>
+
+                    <!-- Jurusan 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl font-bold mb-5 shadow-sm">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <!-- Tag h2 sesuai instruksi -->
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Teknik Komputer & Jaringan (TKJ)</h2>
+                            <!-- Tag p sesuai instruksi -->
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                                Mempelajari infrastruktur jaringan internet, keamanan siber, administrasi server, serta teknologi jaringan nirkabel modern.
+                            </p>
+                            <!-- Tag ul sesuai instruksi -->
+                            <h4 class="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-2">Fokus Keahlian:</h4>
+                            <ul class="space-y-2 text-xs text-slate-600">
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Routing & Switching Mikrotik / Cisco</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Cyber Security Basic & Firewall</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Cloud Infrastructure & Linux Server</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
+                            <span>Durasi: 3 Tahun</span>
+                            <span class="bg-emerald-50 px-2.5 py-1 rounded-full">Akreditasi A</span>
+                        </div>
+                    </div>
+
+                    <!-- Jurusan 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-purple-100 text-purple-700 rounded-2xl flex items-center justify-center text-2xl font-bold mb-5 shadow-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <!-- Tag h2 sesuai instruksi -->
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Desain Komunikasi Visual (DKV)</h2>
+                            <!-- Tag p sesuai instruksi -->
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                                Mengembangkan seni grafis digital, animasi 2D/3D, videografi, fotografi profesional, serta branding visual komersial.
+                            </p>
+                            <!-- Tag ul sesuai instruksi -->
+                            <h4 class="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-2">Fokus Keahlian:</h4>
+                            <ul class="space-y-2 text-xs text-slate-600">
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-purple-500 mr-2"></i> Desain Grafis & Digital Illustration</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-purple-500 mr-2"></i> Videografi, Editing & Motion Graphic</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-purple-500 mr-2"></i> Branding & Digital Marketing Visual</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-purple-700">
+                            <span>Durasi: 3 Tahun</span>
+                            <span class="bg-purple-50 px-2.5 py-1 rounded-full">Akreditasi A</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tabel Jumlah Siswa Tiap Jurusan (Menggunakan <table>) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Data Statistik Jumlah Siswa</h3>
+                            <p class="text-slate-500 text-xs sm:text-sm">Rincian data jumlah peserta didik aktif per jurusan Tahun Ajaran 2025/2026</p>
+                        </div>
+                        <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-indigo-100 self-start sm:self-auto">
+                            <i class="fa-solid fa-database mr-1"></i> Terorganisir & Terupdate
+                        </span>
+                    </div>
+
+                    <!-- Responsive Table Wrapper -->
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <!-- Tag <table> sesuai instruksi -->
+                        <table class="w-full text-left text-sm text-slate-600">
+                            <thead class="bg-slate-100 text-xs uppercase font-bold text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4">No</th>
+                                    <th scope="col" class="px-6 py-4">Nama Program Jurusan</th>
+                                    <th scope="col" class="px-6 py-4 text-center">Kelas X</th>
+                                    <th scope="col" class="px-6 py-4 text-center">Kelas XI</th>
+                                    <th scope="col" class="px-6 py-4 text-center">Kelas XII</th>
+                                    <th scope="col" class="px-6 py-4 text-center font-black text-indigo-900">Total Siswa</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">1</td>
+                                    <td class="px-6 py-4 font-bold text-indigo-950 flex items-center">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 mr-2.5"></span>
+                                        Pengembangan Perangkat Lunak & Gim (RPL)
+                                    </td>
+                                    <td class="px-6 py-4 text-center">144</td>
+                                    <td class="px-6 py-4 text-center">140</td>
+                                    <td class="px-6 py-4 text-center">138</td>
+                                    <td class="px-6 py-4 text-center font-bold text-blue-600 bg-blue-50/50">422 Siswa</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">2</td>
+                                    <td class="px-6 py-4 font-bold text-indigo-950 flex items-center">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2.5"></span>
+                                        Teknik Komputer & Jaringan (TKJ)
+                                    </td>
+                                    <td class="px-6 py-4 text-center">140</td>
+                                    <td class="px-6 py-4 text-center">135</td>
+                                    <td class="px-6 py-4 text-center">130</td>
+                                    <td class="px-6 py-4 text-center font-bold text-emerald-600 bg-emerald-50/50">405 Siswa</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">3</td>
+                                    <td class="px-6 py-4 font-bold text-indigo-950 flex items-center">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500 mr-2.5"></span>
+                                        Desain Komunikasi Visual (DKV)
+                                    </td>
+                                    <td class="px-6 py-4 text-center">110</td>
+                                    <td class="px-6 py-4 text-center">108</td>
+                                    <td class="px-6 py-4 text-center">105</td>
+                                    <td class="px-6 py-4 text-center font-bold text-purple-600 bg-purple-50/50">323 Siswa</td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-indigo-900 text-white font-bold text-sm">
+                                <tr>
+                                    <td colspan="2" class="px-6 py-4 text-right uppercase tracking-wider">Keseluruhan Total Siswa:</td>
+                                    <td class="px-6 py-4 text-center text-indigo-200">394</td>
+                                    <td class="px-6 py-4 text-center text-indigo-200">383</td>
+                                    <td class="px-6 py-4 text-center text-indigo-200">373</td>
+                                    <td class="px-6 py-4 text-center text-amber-400 font-extrabold bg-indigo-950">1,150 Siswa</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3️⃣ PAGE 3: kontak.html (Halaman Kontak) -->
+        <!-- ========================================== -->
+        <section id="page-kontak" class="page-content">
+            <!-- Header Page Title -->
+            <div class="bg-indigo-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-indigo-800">
+                <div class="max-w-7xl mx-auto text-center space-y-2">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Hubungi Kami</h2>
+                    <p class="text-indigo-200 max-w-2xl mx-auto text-sm sm:text-base">Punya pertanyaan seputar pendaftaran atau informasi sekolah? Layanan informasi kami siap membantu Anda.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Form Kontak (Menggunakan tag <form>, <input>, <textarea>, <button>) -->
+                    <div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-md border border-slate-200">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-slate-900">Kirim Pesan</h3>
+                            <p class="text-slate-500 text-xs sm:text-sm">Isi formulir di bawah ini untuk mengirimkan saran, pertanyaan, atau informasi.</p>
+                        </div>
+
+                        <!-- Feedback Message Area -->
+                        <div id="form-alert" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+                        <!-- Tag <form> sesuai instruksi -->
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div>
+                                <label for="nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama Lengkap *</label>
+                                <!-- Tag <input type="text"> -->
+                                <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none text-sm transition-all bg-slate-50 focus:bg-white">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Alamat Email *</label>
+                                <!-- Tag <input type="email"> -->
+                                <input type="email" id="email" required placeholder="contoh@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none text-sm transition-all bg-slate-50 focus:bg-white">
+                            </div>
+
+                            <div>
+                                <label for="subjek" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Subjek / Keperluan</label>
+                                <input type="text" id="subjek" placeholder="Contoh: Pertanyaan PPDB 2026" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none text-sm transition-all bg-slate-50 focus:bg-white">
+                            </div>
+
+                            <div>
+                                <label for="pesan" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pesan Anda *</label>
+                                <!-- Tag <textarea> -->
+                                <textarea id="pesan" rows="4" required placeholder="Tuliskan pesan atau pertanyaan Anda secara rinci..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none text-sm transition-all bg-slate-50 focus:bg-white resize-none"></textarea>
+                            </div>
+
+                            <!-- Tag <button> -->
+                            <button type="submit" id="submitBtn" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Pesan Sekarang</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Informasi Alamat & Peta -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-indigo-950 text-white p-8 rounded-3xl shadow-md space-y-6">
+                            <h3 class="text-xl font-bold border-b border-indigo-800 pb-3">Informasi Sekolah</h3>
+                            
+                            <div class="space-y-4 text-sm text-indigo-100">
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-2 bg-indigo-800/60 rounded-lg text-amber-400 mt-1">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-white">Alamat Lengkap:</p>
+                                        <p class="text-xs text-indigo-200 mt-0.5">Jl. Pendidikan No. 45, Kompleks Nusantara, Kota Surabaya, Jawa Timur 60111</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-2 bg-indigo-800/60 rounded-lg text-amber-400 mt-1">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-white">Telepon / Fax:</p>
+                                        <p class="text-xs text-indigo-200 mt-0.5">(031) 8940-1234 / 8940-5678</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-2 bg-indigo-800/60 rounded-lg text-amber-400 mt-1">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-white">Email Resmi:</p>
+                                        <p class="text-xs text-indigo-200 mt-0.5">info@smkn1nusantara.sch.id</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3">
+                                    <div class="p-2 bg-indigo-800/60 rounded-lg text-amber-400 mt-1">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-white">Jam Operasional Kantor:</p>
+                                        <p class="text-xs text-indigo-200 mt-0.5">Senin - Jumat: 07:00 - 15:30 WIB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Peta Placeholder -->
+                        <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-md">
+                            <h4 class="font-bold text-sm text-slate-800 mb-3 px-2 flex items-center">
+                                <i class="fa-solid fa-map-location-dot text-indigo-600 mr-2"></i> Lokasi Peta Sekolah
+                            </h4>
+                            <div class="rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100 flex items-center justify-center aspect-video">
+                                <img src="https://placehold.co/600x350/e2e8f0/475569?text=Peta+Lokasi+SMKN+1+Nusantara" alt="Peta Lokasi Sekolah" class="w-full h-full object-cover">
+                                <div class="absolute bg-white/95 backdrop-blur px-4 py-2 rounded-xl shadow border border-slate-200 text-xs font-bold text-slate-800 flex items-center space-x-2">
+                                    <i class="fa-solid fa-thumbtack text-red-500 animate-bounce"></i>
+                                    <span>SMKN 1 Nusantara</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (Persistent) -->
+    <footer class="bg-indigo-950 text-indigo-200 py-10 border-t border-indigo-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-indigo-900/80 pb-6">
+                <div class="flex items-center space-x-3">
+                    <img src="https://placehold.co/100x100/312e81/ffffff?text=SMK+N1" alt="Logo Footer" class="h-10 w-10 rounded-lg border border-indigo-400/40">
+                    <div>
+                        <p class="font-bold text-white text-sm">SMK NEGERI 1 NUSANTARA</p>
+                        <p class="text-xs text-indigo-300">Sekolah Menengah Kejuruan Berstandar Industri</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-indigo-900 hover:bg-indigo-800 flex items-center justify-center text-indigo-200 hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-indigo-900 hover:bg-indigo-800 flex items-center justify-center text-indigo-200 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-indigo-900 hover:bg-indigo-800 flex items-center justify-center text-indigo-200 hover:text-white transition-all"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-indigo-300 gap-2">
+                <!-- Tag Copyright sesuai instruksi -->
+                <p>&copy; 2026 SMK Negeri 1 Nusantara. All Rights Reserved.</p>
+                <p class="text-indigo-300">Didesain untuk Portal Informasi Sekolah Interaktif</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Smooth Tab / Page Switcher Function
+        function switchTab(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update Navigation Button Styles (Desktop & Mobile)
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-indigo-700', 'text-white', 'shadow');
+                btn.classList.add('text-indigo-100');
+            });
+
+            const activeNavBtn = document.getElementById('nav-' + pageId);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('bg-indigo-700', 'text-white', 'shadow');
+                activeNavBtn.classList.remove('text-indigo-100');
+            }
+
+            // Scroll to top when switching pages
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Contact Form Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById('nama').value;
+            const alertBox = document.getElementById('form-alert');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Disable button during simulation
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim Pesan...</span>`;
+
+            setTimeout(() => {
+                // Display Success Message
+                alertBox.className = "mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center space-x-3";
+                alertBox.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                    <div>
+                        <p class="font-bold">Pesan Terkirim!</p>
+                        <p class="text-xs text-emerald-700">Terima kasih <strong>${nama}</strong>, pesan Anda telah berhasil diterima oleh tim kami.</p>
+                    </div>
+                `;
+                alertBox.classList.remove('hidden');
+
+                // Reset Form
+                document.getElementById('contactForm').reset();
+
+                // Restore Button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Kirim Pesan Sekarang</span>`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

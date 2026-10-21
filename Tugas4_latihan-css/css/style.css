@@ -1,0 +1,257 @@
+/* 1. Reset Dasar & Font */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #eef5fc; /* Warna background luar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 2. Container Utam dengan Aspect Ratio 16:9 */
+.app-container {
+    width: 90vw; /* Mengikuti 90% lebar layar browser */
+    max-width: 1200px;
+    aspect-ratio: 16 / 9; /* Menjaga proporsi rasio 16:9 */
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Mencegah elemen meluap dari sudut membulat */
+}
+
+/* 3. Header / Navbar */
+.navbar {
+    background-color: #0b4d8c; /* Warna biru gelap sesuai contoh */
+    color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .brand h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #d1e3f8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.user-profile .avatar {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* 4. Main Content Area (Layout Kiri - Kanan) */
+.main-content {
+    flex: 1; /* Mengisi sisa ruang kosong di bawah navbar */
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Sisi kiri 1 bagian, Sisi kanan 2 bagian */
+    gap: 20px;
+    padding: 20px 30px;
+    background-color: #f4f8fc;
+    overflow-y: auto; /* Scroll jika konten terlalu panjang */
+}
+
+/* Style Kartu Pembungkus (Form & Table) */
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+/* --------------------------------------------------
+   5. STYLING FORM STUDENT (Sisi Kiri)
+-------------------------------------------------- */
+.form-section h2, 
+.table-section h2 {
+    font-size: 1.1rem;
+    color: #1a202c;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 6px;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: #0b4d8c;
+}
+
+/* Group Tombol Form */
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.btn {
+    flex: 1;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.btn-primary { background-color: #0066ff; }
+.btn-secondary { background-color: #6c757d; }
+.btn-danger { background-color: #ff2a44; }
+
+
+/* --------------------------------------------------
+   6. STYLING DATA MAHASISWA & TABEL (Sisi Kanan)
+-------------------------------------------------- */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.search-box input {
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: #0066ff;
+}
+
+/* Tabel Styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.data-table th {
+    background-color: #0066ff;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+}
+
+/* Mengatur sudut melengkung pada header tabel */
+.data-table th:first-child { border-top-left-radius: 6px; }
+.data-table th:last-child { border-top-right-radius: 6px; }
+
+.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf2f7;
+    color: #2d3748;
+}
+
+/* Tombol Aksi di Tabel */
+.btn-action {
+    border: none;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.75rem;
+}
+
+.btn-action.edit { background-color: #0066ff; }
+.btn-action.delete { background-color: #ff2a44; }
+
+/* --------------------------------------------------
+   7. FOOTER TABEL & PAGINATION
+-------------------------------------------------- */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: #718096;
+}
+
+.pagination {
+    display: flex;
+    gap: 4px;
+}
+
+.pagination button {
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #4a5568;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.pagination button.active {
+    background-color: #0066ff;
+    color: #ffffff;
+    border-color: #0066ff;
+}

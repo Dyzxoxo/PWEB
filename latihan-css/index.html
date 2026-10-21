@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">    
+        <div class="navbar-brand">
+            <h1>Student Management</h1>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#">Home</a>
+            <a href="#">Add Student</a>
+            <a href="#">View Students</a>
+            <span>👤</span>
+        </div>
+
+    </nav>
+    
+    <main class ="container"> 
+
+        <section class="card">
+
+            <h2>Form Student</h2>
+            <form> 
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input
+                        type="text"
+                        id="nim"
+                        placeholder="Masukan NRP" 
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukan Nama Lengkap"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="jurusan">Jurusan</label>
+                    <select id="jurusan">
+                        <option value="">Pilih Jurusan</option>
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="Sistem Informasi">Sistem Informasi</option>
+                        <option value="Teknik Elektro">Teknik Elektro</option>
+                        <option value="Teknik Biomedik">Teknik Biomedik</option>
+                        <option value="Teknologi Informasi">Teknologi Informasi</option>
+                        <option value="Teknik Komputer">Teknik Komputer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Masukan Email"
+                    >
+                </div>
+                
+                <div class="form-actions">
+                    <button type="simpan">Simpan</button>
+                    <button type="batal">Batal</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+
+            <div class="table-header">
+
+            <h2>Data Mahasiswa</h2>
+            <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Cari mahasiswa..."
+            >
+            <button type="button">
+                🔍
+            </button>
+
+                </div>
+            </div>
+        </section>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Jurusan</th>
+                    <th>Email</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+        
+    </main>
+</body>
+</html>

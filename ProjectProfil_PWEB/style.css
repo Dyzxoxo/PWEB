@@ -1,0 +1,106 @@
+/* Styling Dasarnya Sederhana (Tema Hijau & Biru) */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f4f8; /* Biru muda sangat lembut */
+    color: #222222;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header warna Biru Tua */
+header {
+    background-color: #0d5c75; /* Biru Gelap / Teal */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin-top: 5px;
+    font-style: italic;
+    color: #b2e2e2;
+}
+
+/* Navigasi warna Hijau */
+nav {
+    background-color: #198754; /* Hijau Segar */
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+nav a:hover {
+    color: #d1e7dd;
+    text-decoration: underline;
+}
+
+/* Wadah Utama */
+.container {
+    width: 80%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* Kartu Tiap Section */
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 6px solid #198754; /* Border Samping Warna Hijau */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    color: #0d5c75; /* Subjudul Biru Gelap */
+    margin-top: 0;
+    border-bottom: 2px solid #e8f4f8;
+    padding-bottom: 5px;
+}
+
+.card h3 {
+    color: #198754;
+    margin-bottom: 5px;
+}
+
+/* Tabel Sederhana */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 8px 4px;
+}
+
+/* List / Daftar */
+ul {
+    margin-top: 5px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: #0d5c75;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+    margin-top: 30px;
+}
