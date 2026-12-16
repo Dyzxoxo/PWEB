@@ -1,0 +1,56 @@
+[
+    {
+        "nama": "Andi Pratama",
+        "alamat": "Jl. Diponegoro 12, Surabaya",
+        "jenis_kelamin": "Laki-laki",
+        "agama": "Islam",
+        "sekolah_asal": "SMP Negeri 1 Surabaya",
+        "jurusan": "Rekayasa Perangkat Lunak",
+        "waktu_daftar": "2026-11-29 18:47:23"
+    },
+    {
+        "nama": "Madha Kambu",
+        "alamat": "Jl. Basuki Rahmat 5, Sorong",
+        "jenis_kelamin": "Perempuan",
+        "agama": "Katolik",
+        "sekolah_asal": "SMP YPPK Don-Bosco Sorong",
+        "jurusan": "Desain Komunikasi Visual",
+        "waktu_daftar": "2026-11-29 18:48:25"
+    },
+    {
+        "nama": "Rizky Hidayat",
+        "alamat": "Jl. Raya Gresik 88, Gresik",
+        "jenis_kelamin": "Laki-laki",
+        "agama": "Islam",
+        "sekolah_asal": "SMP Negeri 2 Gresik",
+        "jurusan": "Teknik Komputer dan Jaringan",
+        "waktu_daftar": "2026-11-29 18:49:00"
+    },
+    {
+        "nama": "Yohana Sitorus",
+        "alamat": "Jl. Kertajaya 21, Surabaya",
+        "jenis_kelamin": "Perempuan",
+        "agama": "Kristen",
+        "sekolah_asal": "SMP Kristen Petra 1",
+        "jurusan": "Rekayasa Perangkat Lunak",
+        "waktu_daftar": "2026-11-29 18:49:37"
+    },
+    {
+        "nama": "Made Wirawan",
+        "alamat": "Jl. Ahmad Yani 7, Sidoarjo",
+        "jenis_kelamin": "Laki-laki",
+        "agama": "Hindu",
+        "sekolah_asal": "SMP Negeri 3 Sidoarjo",
+        "jurusan": "Teknik Komputer dan Jaringan",
+        "waktu_daftar": "2026-11-29 18:50:17"
+    },
+    {
+        "nama": "Siti Nurhaliza",
+        "alamat": "Jl. Pahlawan 30, Malang",
+        "jenis_kelamin": "Perempuan",
+        "agama": "Islam",
+        "sekolah_asal": "MTs Negeri 1 Malang",
+        "jurusan": "Desain Komunikasi Visual",
+        "waktu_daftar": "2026-11-29 18:50:44"
+    }
+]
